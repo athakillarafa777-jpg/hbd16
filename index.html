@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Sweet 16 Dea 💖</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+* {
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    background: linear-gradient(-45deg, #ffd6e8, #ffc1dc, #ffeaf3, #ffb6d5);
+    background-size: 400% 400%;
+    animation: gradient 10s ease infinite;
+    overflow-x: hidden;
+}
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.page {
+    min-height: 100vh;
+    display: none;
+    padding: 30px;
+}
+.page.active {display:block}
+
+/* ===== MUSIC ===== */
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 18px;
+    border-radius: 30px;
+    border: none;
+    background: #ff4f8b;
+    color: white;
+    cursor: pointer;
+    z-index: 99;
+}
+
+/* ===== PAGE 1 ===== */
+.hero {
+    text-align: center;
+    color: #ff3f81;
+    animation: fadeIn 1.5s;
+}
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(30px);}
+    to {opacity:1; transform: translateY(0);}
+}
+.hero h1 {
+    font-size: 42px;
+}
+.hero h2 {
+    font-weight: 300;
+}
+.frame {
+    width: 270px;
+    height: 350px;
+    margin: 30px auto;
+    padding: 12px;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#ff9ec6,#ff4f8b);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-12px);}
+}
+.frame img {
+    width: 100%;
+    height: 100%;
+    border-radius: 22px;
+    object-fit: cover;
+}
+
+.btn-main {
+    padding: 14px 38px;
+    border-radius: 30px;
+    background: linear-gradient(45deg,#ff7eb3,#ff4f8b);
+    color: white;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(255,79,139,.5);
+}
+
+/* ===== PAGE 2 ===== */
+.letter-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.envelope {
+    width: 330px;
+    height: 220px;
+    background: #fff;
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 20px 35px rgba(0,0,0,.25);
+}
+.envelope:before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background:#ffd1e6;
+    clip-path: polygon(0 0,50% 50%,100% 0,100% 100%,0 100%);
+}
+.seal {
+    width: 55px;
+    height: 55px;
+    background:#c0392b;
+    border-radius:50%;
+    position:absolute;
+    top:85px;
+    left:50%;
+    transform:translateX(-50%);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.letter {
+    width: 90%;
+    height: 0;
+    background: #fffafc;
+    position: absolute;
+    top: 15px;
+    padding: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: .8s;
+}
+.letter.open {
+    height: 280px;
+    top: -160px;
+}
+.signature {
+    margin-top: 15px;
+    color:#ff4f8b;
+    font-weight:bold;
+}
+
+/* ===== GIFT ===== */
+.gift-btn {
+    margin-top: 35px;
+    padding: 14px 35px;
+    border-radius: 30px;
+    background: linear-gradient(45deg,#ffb6d5,#ff4f8b);
+    border: none;
+    color: white;
+    font-size: 18px;
+}
+.gift {
+    display:none;
+    margin-top:25px;
+    font-size:22px;
+    color:#ff2f73;
+    animation: glow 1.5s infinite alternate;
+}
+@keyframes glow {
+    from {text-shadow:0 0 10px #ff9ec6;}
+    to {text-shadow:0 0 25px #ff4f8b;}
+}
+</style>
+</head>
+
+<body>
+
+    
+
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+    <div class="hero">
+        <h1>Happy Sweet 16 🎉</h1>
+        <h2>Dea Putri Evika Sari</h2>
+
+        <div class="frame">
+            <img src="de hijab cokelat hd.jpg" alt="foto dea" class="image">
+        </div>
+
+        <button class="btn-main" onclick="goPage(2)">Buka Surat 💌</button>
+    </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+    <div class="letter-area">
+        <h1>💖 Untuk Dea 💖</h1>
+
+        <div class="envelope" onclick="toggleLetter()">
+            <div class="seal">❤</div>
+            <div class="letter" id="letter">
+                <p>
+                Dea, selamat ulang tahun ke 16 🤍  
+                Semoga kamu selalu sehat dan dipanjangkan umurnya.  
+                Semoga semua urusan kamu dilancarkan  
+                dan tercapai semua cita-cita kamu.
+                <br><br>
+                Maaf ya abang Atha cuma bisa ngasih hadiah ini.  
+                Semoga kamu senang dan selalu ingat hari ini.
+                </p>
+                <div class="signature">— Abang Atha 💕</div>
+            </div>
+        </div>
+
+        <button class="gift-btn" onclick="showGift()">🎁 Hadiah Spesial</button>
+        <div class="gift" id="gift">
+            Kamu adalah alasan senyum hari ini 💗
+        </div>
+    </div>
+</section>
+
+<script>
+function goPage(n){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page'+n).classList.add('active');
+    sparkle();
+}
+function toggleLetter(){
+    document.getElementById('letter').classList.toggle('open');
+    sparkle();
+}
+function toggleMusic(){
+    let m=document.getElementById('music');
+    m.paused?m.play():m.pause();
+}
+function sparkle(){
+    confetti({
+        particleCount: 80,
+        spread: 60,
+        colors: ['#ff4f8b','#ffd1e6','#ffffff']
+    });
+}
+function showGift(){
+    document.getElementById('gift').style.display='block';
+    sparkle();
+}
+</script>
+
+</body>
+</html>
